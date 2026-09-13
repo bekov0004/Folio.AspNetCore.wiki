@@ -1,6 +1,7 @@
 **Folio.AspNetCore**
 
 - [Home](Home)
+- [Features](Features)
 - [Getting Started](Getting-Started)
 - [Authorization](Authorization)
 - [FAQ](FAQ)

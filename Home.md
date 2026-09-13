@@ -27,6 +27,7 @@ Open `/folio` (or your configured `RoutePrefix`) and you'll see the endpoint lis
 
 ## Where to go next
 
+- **[Features](Features)** — what the UI itself can do: request building, code generation, environments, authorization, saved examples, and more.
 - **[Getting Started](Getting-Started)** — installation, wiring up the spec source (built-in `Microsoft.AspNetCore.OpenApi`, Swashbuckle, NSwag, or a static file), and the full `FolioOptions` reference.
 - **[Authorization](Authorization)** — gating the Folio UI behind a login, either integrating with your app's existing auth or using the self-contained `AddFolioAuth()`/`UseFolioAuth()`.
 - **[FAQ](FAQ)** — common questions and gotchas.
