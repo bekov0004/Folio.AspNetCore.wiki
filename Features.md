@@ -43,6 +43,16 @@ Every request gets an equivalent code snippet, live, before you even hit "Send" 
 
 A dedicated modal reads the spec's declared security schemes (`apiKey`, HTTP `Bearer`/`Basic`) and lets you fill in credentials once — applied automatically to every request that needs them.
 
+## Role visibility
+
+Each endpoint shows which roles can access it — as a badge next to it in the sidebar (collapsing to "Role +N" on a narrow panel, expanding to the full list once there's room), and as a small icon next to the endpoint header with a hover/focus popover listing the roles on the detail page.
+
+This is read straight from your endpoints' own `[Authorize(Roles = "...")]` / `.RequireAuthorization(...)` metadata at request time — nothing is configured separately and nothing is invented; it's a live mirror of whatever your code already declares. No endpoint with role requirements, no badges — turn it off entirely with `FolioOptions.ShowRoles`.
+
+## Controlling which UI elements are shown
+
+Every button and section described on this page — Try it out, the code generator, role display, the Schema view, Home, the environment switcher, global headers, the Authorize button, saved examples, and share — can be turned off individually via a `FolioOptions.ShowXxx` flag (all `true` by default, so nothing changes unless you set one). See [Getting Started](Getting-Started#controlling-which-ui-elements-show) for the full list and how to set them from code or `appsettings.json`.
+
 ## Saving and sharing
 
 - **Save examples** — capture a request body you've filled in, come back to it later without retyping.

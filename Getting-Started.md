@@ -69,6 +69,50 @@ Open `/folio` (or your configured `RoutePrefix`):
 | `Title`                | `null`                | Page/header title. Falls back to the spec's `info.title` if not set.         |
 | `AuthorizationPolicy`  | `null`                | Name of an ASP.NET Core authorization policy the UI is gated behind. See [Authorization](Authorization). |
 | `LogoutUrl`            | `null`                | Shows a "Log out" button in the header, pointing here. Hidden if unset.      |
+| `ShowTryItOut`         | `true`                | Shows the "Send request" button that executes real requests against your API. |
+| `ShowRoles`            | `true`                | Shows the role badges/popover read from your endpoints' own `[Authorize(Roles = "...")]`. See [Features](Features#role-visibility). |
+| `ShowCodeGenerator`    | `true`                | Shows the multi-language code generator (cURL/JS/Python/C#/Go/PowerShell). |
+| `ShowSchema`           | `true`                | Shows the Schema button for viewing a model's JSON schema.                  |
+| `ShowHome`             | `true`                | Shows the "Home" button (returns to the welcome screen).                    |
+| `ShowEnvironmentSwitcher` | `true`             | Shows the environment/base-URL switcher.                                    |
+| `ShowGlobalHeaders`    | `true`                | Shows the "Global headers" button.                                          |
+| `ShowAuthorize`        | `true`                | Shows the OpenAPI security scheme "Authorization" button, when the spec declares one. |
+| `ShowExamples`         | `true`                | Shows "Save example" / "My examples".                                       |
+| `ShowShare`            | `true`                | Shows the "Copy endpoint link" button.                                      |
+
+## Controlling which UI elements show
+
+Every `ShowXxx` flag above can be set directly in code:
+
+```csharp
+app.UseFolio(options =>
+{
+    options.SpecUrl = "/openapi/v1.json";
+    options.ShowTryItOut = false;       // e.g. a read-only docs deployment
+    options.ShowCodeGenerator = false;
+});
+```
+
+...or bound from `appsettings.json` (or any other `IConfiguration` source). Folio never reads configuration on its own — you opt in explicitly, the same way Serilog's `ReadFrom.Configuration(...)` works:
+
+```json
+{
+  "Folio": {
+    "ShowTryItOut": false,
+    "ShowCodeGenerator": false
+  }
+}
+```
+
+```csharp
+app.UseFolio((context, options) =>
+{
+    options.SpecUrl = "/openapi/v1.json";
+    options.ReadFrom.Configuration(context.Configuration, "Folio");
+});
+```
+
+Both paths write to the same options, so you can combine them — config as the base, with specific values overridden in code afterward (or vice versa, depending on call order). There's no built-in dev/prod switch inside Folio itself; if you want different values per environment, use ASP.NET Core's own `appsettings.{Environment}.json` layering — the code above stays identical on every environment.
 
 ## How it works
 
